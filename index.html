@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Spring Framework</title>
+  <style>
+    :root{--bg:#f7fafc;--card:#ffffff;--muted:#6b7280;--accent:#0f172a}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); color:var(--accent); margin:0; padding:24px}
+    .container{max-width:900px;margin:0 auto}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    header h1{font-size:1.6rem;margin:0}
+    .card{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(15,23,42,0.06);margin-bottom:16px}
+    h2{margin-top:0}
+    ol{padding-left:1.1rem}
+    pre{background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;overflow:auto}
+    code{font-family:sfmono, "Segoe UI Mono", Menlo, Monaco, monospace}
+    .meta{color:var(--muted);font-size:0.95rem}
+    .footer{font-size:0.9rem;color:var(--muted);text-align:center;margin-top:22px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Spring Framework — Descripción y funcionalidades principales</h1>
+        <div class="meta"></div>
+      </div>
+    </header>
+
+    <section class="card">
+      <p>Spring es un framework open-source para desarrollar aplicaciones Java (también admite Kotlin y Groovy) que proporciona una infraestructura modular para resolver responsabilidades comunes en aplicaciones empresariales: gestión de objetos (IoC/DI), programación orientada a aspectos (AOP), acceso a datos, capas web (MVC y reactivas), transacciones, pruebas y mucho más.</p>
+    </section>
+
+    <section class="card">
+      <h2>Funcionalidades clave (con qué ayuda y por qué importa)</h2>
+
+      <ol>
+        <li>
+          <strong>Contenedor Core — Inversión de Control / Dependency Injection (DI)</strong>
+          <p>Permite declarar beans (objetos) y sus dependencias y que el framework los instancie/inyecte, reduciendo <em>boilerplate</em>, acoplamiento y facilitando pruebas unitarias. Es la base sobre la que se construyen muchas otras funcionalidades.</p>
+
+          <details>
+            <summary>Ejemplo mínimo (Java)</summary>
+            <pre><code>@Component
+public class ServicioSaludo {
+    public String saludar() { return "Hola"; }
+}
+
+@RestController
+public class MiControlador {
+    private final ServicioSaludo servicio;
+    public MiControlador(ServicioSaludo servicio) { this.servicio = servicio; } // inyección por constructor
+    @GetMapping("/saludo")
+    public String saludo() { return servicio.saludar(); }
+}</code></pre>
+          </details>
+        </li>
+
+        <li>
+          <strong>Programación Orientada a Aspectos (AOP)</strong>
+          <p>Soporta aspectos (por ejemplo logging, transacciones, seguridad) que se aplican transversalmente sin mezclar lógica de negocio con código repetitivo. Muy útil para separar preocupaciones transversales.</p>
+        </li>
+
+        <li>
+          <strong>Acceso a datos y gestión de transacciones</strong>
+          <p>Provee abstracciones para JDBC, ORM (JPA/Hibernate), <code>JdbcTemplate</code>, manejo declarativo de transacciones (<code>PlatformTransactionManager</code>) y soporte para repositorios con Spring Data (repositorios CRUD, consultas derivadas). Facilita intercambiar tecnologías y manejar transacciones complejas.</p>
+        </li>
+
+        <li>
+          <strong>Web: Spring MVC (imperativo) + Spring WebFlux (reactivo)</strong>
+          <p>Incluye Spring MVC para aplicaciones REST y páginas servidas por servidor y Spring WebFlux para modelos reactivos (Netty, Reactor). También soporta WebSockets y testing de controladores.</p>
+        </li>
+
+        <li>
+          <strong>Seguridad, mensajería e integración</strong>
+          <p>Proyectos del ecosistema como Spring Security, Spring AMQP, Spring Integration y Spring Batch se integran de forma natural con Spring: autenticación/autorización, colas (RabbitMQ, Kafka), integración de sistemas y procesamiento por lotes.</p>
+        </li>
+
+        <li>
+          <strong>Soporte de pruebas (testing)</strong>
+          <p>Clases y utilidades para pruebas unitarias e integración (mocks, TestContext, pruebas de MVC/WebFlux), lo que facilita pruebas automatizadas de componentes Spring.</p>
+        </li>
+
+        <li>
+          <strong>Configuración, perfiles y propiedades</strong>
+          <p>Soporta múltiples formas de configurar la app (XML histórico, JavaConfig, anotaciones, <code>@ConfigurationProperties</code>), perfiles para entornos (dev/test/prod) y carga de propiedades. Esto facilita gestionar variantes de despliegue.</p>
+        </li>
+
+        <li>
+          <strong>Observabilidad, herramientas y arranque rápido (Spring Boot)</strong>
+          <p>Spring Boot es el proyecto complementario más usado: auto-configuración, <em>starters</em>, Actuator para métricas/health y empaquetado ejecutable. Spring Boot acelera la puesta en marcha de proyectos Spring.</p>
+        </li>
+
+        <li>
+          <strong>Caching, scheduling y otras utilidades</strong>
+          <p>Soporta caching declarativo, tareas programadas (<code>@Scheduled</code>), validación (JSR-303/Bean Validation), binding y conversión de tipos, y expresión de lenguaje SpEL (Spring Expression Language).</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>¿Cuándo usar Spring?</h2>
+      <ul>
+        <li>Proyectos empresariales que requieren modularidad, transacciones, acceso a datos y pruebas robustas.</li>
+        <li>APIs REST y microservicios (especialmente con Spring Boot).</li>
+        <li>Cuando quieras separar la configuración y facilitar pruebas mediante IoC/DI.</li>
+      </ul>
+
+
+
+    <div class="</div>
+  </div>
+</body>
+</html>
